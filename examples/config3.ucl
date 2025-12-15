@@ -1,0 +1,5 @@
+screen_width is 1920.0
+screen_height is 1080.0
+aspect_ratio is #[screen_width / screen_height]
+brightness is #[abs(-0.8)]
+color_depth { 8, 16, 24, 32 }

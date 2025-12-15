@@ -1,0 +1,287 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    LPAREN
+    NUMBER
+    PLUS
+    RPAREN
+
+Grammar
+
+Rule 0     S' -> config
+Rule 1     config -> statements
+Rule 2     statements -> statement
+Rule 3     statements -> statements statement
+Rule 4     statement -> IDENTIFIER IS expression
+Rule 5     statement -> array
+Rule 6     expression -> value
+Rule 7     expression -> const_expr
+Rule 8     value -> FLOAT
+Rule 9     value -> INTEGER
+Rule 10    value -> array
+Rule 11    array -> LBRACE values RBRACE
+Rule 12    values -> value
+Rule 13    values -> values COMMA value
+Rule 14    const_expr -> CONST_EXPR
+
+Terminals, with rules where they appear
+
+COMMA                : 13
+CONST_EXPR           : 14
+FLOAT                : 8
+IDENTIFIER           : 4
+INTEGER              : 9
+IS                   : 4
+LBRACE               : 11
+LPAREN               : 
+NUMBER               : 
+PLUS                 : 
+RBRACE               : 11
+RPAREN               : 
+error                : 
+
+Nonterminals, with rules where they appear
+
+array                : 5 10
+config               : 0
+const_expr           : 7
+expression           : 4
+statement            : 2 3
+statements           : 1 3
+value                : 6 12 13
+values               : 11 13
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . config
+    (1) config -> . statements
+    (2) statements -> . statement
+    (3) statements -> . statements statement
+    (4) statement -> . IDENTIFIER IS expression
+    (5) statement -> . array
+    (11) array -> . LBRACE values RBRACE
+
+    IDENTIFIER      shift and go to state 4
+    LBRACE          shift and go to state 6
+
+    config                         shift and go to state 1
+    statements                     shift and go to state 2
+    statement                      shift and go to state 3
+    array                          shift and go to state 5
+
+state 1
+
+    (0) S' -> config .
+
+
+
+state 2
+
+    (1) config -> statements .
+    (3) statements -> statements . statement
+    (4) statement -> . IDENTIFIER IS expression
+    (5) statement -> . array
+    (11) array -> . LBRACE values RBRACE
+
+    $end            reduce using rule 1 (config -> statements .)
+    IDENTIFIER      shift and go to state 4
+    LBRACE          shift and go to state 6
+
+    statement                      shift and go to state 7
+    array                          shift and go to state 5
+
+state 3
+
+    (2) statements -> statement .
+
+    IDENTIFIER      reduce using rule 2 (statements -> statement .)
+    LBRACE          reduce using rule 2 (statements -> statement .)
+    $end            reduce using rule 2 (statements -> statement .)
+
+
+state 4
+
+    (4) statement -> IDENTIFIER . IS expression
+
+    IS              shift and go to state 8
+
+
+state 5
+
+    (5) statement -> array .
+
+    IDENTIFIER      reduce using rule 5 (statement -> array .)
+    LBRACE          reduce using rule 5 (statement -> array .)
+    $end            reduce using rule 5 (statement -> array .)
+
+
+state 6
+
+    (11) array -> LBRACE . values RBRACE
+    (12) values -> . value
+    (13) values -> . values COMMA value
+    (8) value -> . FLOAT
+    (9) value -> . INTEGER
+    (10) value -> . array
+    (11) array -> . LBRACE values RBRACE
+
+    FLOAT           shift and go to state 11
+    INTEGER         shift and go to state 12
+    LBRACE          shift and go to state 6
+
+    values                         shift and go to state 9
+    value                          shift and go to state 10
+    array                          shift and go to state 13
+
+state 7
+
+    (3) statements -> statements statement .
+
+    IDENTIFIER      reduce using rule 3 (statements -> statements statement .)
+    LBRACE          reduce using rule 3 (statements -> statements statement .)
+    $end            reduce using rule 3 (statements -> statements statement .)
+
+
+state 8
+
+    (4) statement -> IDENTIFIER IS . expression
+    (6) expression -> . value
+    (7) expression -> . const_expr
+    (8) value -> . FLOAT
+    (9) value -> . INTEGER
+    (10) value -> . array
+    (14) const_expr -> . CONST_EXPR
+    (11) array -> . LBRACE values RBRACE
+
+    FLOAT           shift and go to state 11
+    INTEGER         shift and go to state 12
+    CONST_EXPR      shift and go to state 17
+    LBRACE          shift and go to state 6
+
+    expression                     shift and go to state 14
+    value                          shift and go to state 15
+    const_expr                     shift and go to state 16
+    array                          shift and go to state 13
+
+state 9
+
+    (11) array -> LBRACE values . RBRACE
+    (13) values -> values . COMMA value
+
+    RBRACE          shift and go to state 18
+    COMMA           shift and go to state 19
+
+
+state 10
+
+    (12) values -> value .
+
+    RBRACE          reduce using rule 12 (values -> value .)
+    COMMA           reduce using rule 12 (values -> value .)
+
+
+state 11
+
+    (8) value -> FLOAT .
+
+    RBRACE          reduce using rule 8 (value -> FLOAT .)
+    COMMA           reduce using rule 8 (value -> FLOAT .)
+    IDENTIFIER      reduce using rule 8 (value -> FLOAT .)
+    LBRACE          reduce using rule 8 (value -> FLOAT .)
+    $end            reduce using rule 8 (value -> FLOAT .)
+
+
+state 12
+
+    (9) value -> INTEGER .
+
+    RBRACE          reduce using rule 9 (value -> INTEGER .)
+    COMMA           reduce using rule 9 (value -> INTEGER .)
+    IDENTIFIER      reduce using rule 9 (value -> INTEGER .)
+    LBRACE          reduce using rule 9 (value -> INTEGER .)
+    $end            reduce using rule 9 (value -> INTEGER .)
+
+
+state 13
+
+    (10) value -> array .
+
+    RBRACE          reduce using rule 10 (value -> array .)
+    COMMA           reduce using rule 10 (value -> array .)
+    IDENTIFIER      reduce using rule 10 (value -> array .)
+    LBRACE          reduce using rule 10 (value -> array .)
+    $end            reduce using rule 10 (value -> array .)
+
+
+state 14
+
+    (4) statement -> IDENTIFIER IS expression .
+
+    IDENTIFIER      reduce using rule 4 (statement -> IDENTIFIER IS expression .)
+    LBRACE          reduce using rule 4 (statement -> IDENTIFIER IS expression .)
+    $end            reduce using rule 4 (statement -> IDENTIFIER IS expression .)
+
+
+state 15
+
+    (6) expression -> value .
+
+    IDENTIFIER      reduce using rule 6 (expression -> value .)
+    LBRACE          reduce using rule 6 (expression -> value .)
+    $end            reduce using rule 6 (expression -> value .)
+
+
+state 16
+
+    (7) expression -> const_expr .
+
+    IDENTIFIER      reduce using rule 7 (expression -> const_expr .)
+    LBRACE          reduce using rule 7 (expression -> const_expr .)
+    $end            reduce using rule 7 (expression -> const_expr .)
+
+
+state 17
+
+    (14) const_expr -> CONST_EXPR .
+
+    IDENTIFIER      reduce using rule 14 (const_expr -> CONST_EXPR .)
+    LBRACE          reduce using rule 14 (const_expr -> CONST_EXPR .)
+    $end            reduce using rule 14 (const_expr -> CONST_EXPR .)
+
+
+state 18
+
+    (11) array -> LBRACE values RBRACE .
+
+    IDENTIFIER      reduce using rule 11 (array -> LBRACE values RBRACE .)
+    LBRACE          reduce using rule 11 (array -> LBRACE values RBRACE .)
+    $end            reduce using rule 11 (array -> LBRACE values RBRACE .)
+    RBRACE          reduce using rule 11 (array -> LBRACE values RBRACE .)
+    COMMA           reduce using rule 11 (array -> LBRACE values RBRACE .)
+
+
+state 19
+
+    (13) values -> values COMMA . value
+    (8) value -> . FLOAT
+    (9) value -> . INTEGER
+    (10) value -> . array
+    (11) array -> . LBRACE values RBRACE
+
+    FLOAT           shift and go to state 11
+    INTEGER         shift and go to state 12
+    LBRACE          shift and go to state 6
+
+    value                          shift and go to state 20
+    array                          shift and go to state 13
+
+state 20
+
+    (13) values -> values COMMA value .
+
+    RBRACE          reduce using rule 13 (values -> values COMMA value .)
+    COMMA           reduce using rule 13 (values -> values COMMA value .)
+

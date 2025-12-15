@@ -1,0 +1,5 @@
+port is 8080
+max_connections is 100
+timeout is 30.5
+buffer_size is #[max_connections * 1024]
+log_levels { 1, 2, 3, 4, 5 }

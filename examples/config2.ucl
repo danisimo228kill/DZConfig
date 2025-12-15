@@ -1,0 +1,5 @@
+player_speed is 5.5
+jump_height is 2.0
+gravity is 9.81
+max_velocity is #[max(player_speed * 2, 10.0)]
+difficulty_levels { 1.0, 1.5, 2.0, #[max(2.5, 3.0)] }
