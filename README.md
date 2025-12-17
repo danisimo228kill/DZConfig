@@ -14,18 +14,20 @@
 
 ## 📁 Структура проекта
 variant15/
-├── src/ # Исходный код
-│ ├── lexer.py # Лексический анализатор (PLY)
-│ ├── parser.py # Синтаксический анализатор (PLY)
-│ ├── evaluator.py # Вычислитель выражений
-│ ├── converter.py # Конвертер в YAML
-│ └── main.py # Главный модуль
-├── tests/ # Тесты
-│ ├── test_parser.py
-│ └── test_converter.py
-├── examples/ # Примеры конфигураций
-├── requirements.txt # Зависимости
-└── README.md # Документация
+ src/ # Исходный код
+ lexer.py # Лексический анализатор (PLY)
+ parser.py # Синтаксический анализатор (PLY)
+ evaluator.py # Вычислитель выражений
+ converter.py # Конвертер в YAML
+main.py # Главный модуль
+
+tests/ # Тесты
+test_parser.py
+ test_converter.py
+
+examples/ # Примеры конфигураций
+requirements.txt # Зависимости
+ README.md # Документация
 
 ## Модули проекта
 
